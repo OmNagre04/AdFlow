@@ -32,8 +32,11 @@ export const createProject = async (req:Request, res: Response) => {
     }
 
     const user = await prisma.user.findUnique({
-        where: {id: userId}
+    where: { id: userId }
     })
+
+    console.log("User from DB:", user);
+    console.log("Clerk userId:", userId);
 
     if(!user || user.credits < 5){
         return res.status(401).json({message: 'Insufficient credits'})
